@@ -30,6 +30,7 @@ Ejecuta el siguiente comando en la raíz del proyecto para construir las imágen
 
 ```bash
 docker compose up --build -d
+```
 
 ### 2. Ejecutar Migraciones
 
@@ -37,6 +38,7 @@ Una vez que los contenedores estén listos, aplica las migraciones a la base de 
 
 ```bash
 docker compose exec backend python manage.py migrate
+```
 
 ### 3. Poblar la Base de Datos con Datos Masivos (500k Registros)
 
@@ -45,6 +47,7 @@ Utiliza el comando de gestión personalizado `populate_data.py` que creamos para
 ```bash
 docker compose exec backend python manage.py populate_data
 *(Este proceso puede tardar unos minutos en ejecutarse)*
+```
 
 ### 4. Crear Superusuario para Acceso a la API
 
@@ -53,6 +56,7 @@ Necesitas un usuario para autenticarte y acceder a los endpoints.
 ```bash
 docker compose exec backend python manage.py createsuperuser
 *(Ej: usuario `admin`, contraseña `admin123`)*
+```
 
 ## 🔎 Endpoints y Documentación
 
