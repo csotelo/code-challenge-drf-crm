@@ -1,0 +1,59 @@
+# drf-crm/docker-compose.yml
+
+# version: '3.9'
+
+services:
+  # Base de Datos (Sin cambios importantes de la fase 1)
+  db:
+    image: postgres:16-alpine
+    container_name: drfcrm_db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Backend (Django/DRF)
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: drfcrm_backend
+    # Comando para desarrollo: reinicio automático con 'watchmedo' o similar, 
+    # pero para simplicidad inicial, usamos runserver.
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend/src:/app
+    #  - ./.env:/app/.env:ro
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: always
+
+  # Frontend (Vue.js servido por Nginx) - Placeholder
+  frontend:
+    # Asumimos que la imagen de Vue será construida y servida por Nginx
+    # Esto lo desarrollaremos en la Fase 4. Por ahora, es un placeholder.
+    image: nginx:stable-alpine
+    container_name: drfcrm_frontend
+    volumes:
+      # Montar la configuración de Nginx para el desarrollo
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      # Montar los archivos estáticos de Vue (desarrollo)
+      - ./frontend/dist:/usr/share/nginx/html:ro
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

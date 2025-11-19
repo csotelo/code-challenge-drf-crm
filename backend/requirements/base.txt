@@ -1,0 +1,22 @@
+# Django Core
+Django>=5.0
+psycopg2-binary
+
+# DRF & API Docs
+djangorestframework
+drf-spectacular
+
+# Configuración y Entorno
+django-split-settings
+python-environ
+
+# Autenticación JWT
+djangorestframework-simplejwt
+
+# CORS
+django-cors-headers
+
+# Other Libraries
+pytz
+faker
+django-filter
